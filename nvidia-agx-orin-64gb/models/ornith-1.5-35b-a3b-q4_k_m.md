@@ -1,5 +1,7 @@
 # Ornith-1.5-35B-A3B Q4_K_M
 
+As of 2026-12-10 the Orin runs [Qwen4-35B-A3B UD-Q4_K_XL](qwen4-35b-a3b-ud-q4_k_xl.md) as its only llama-server service. This page is the earlier Ornith setup. Its unit can stay disabled and be re-enabled for rollback.
+
 Serving configuration observed on the AGX Orin on 2026-10-26. `llama-bench` numbers from that day are below. The bench does not include MTP speculative decoding.
 
 - **Date:** 2026-10-26

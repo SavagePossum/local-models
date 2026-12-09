@@ -2,7 +2,7 @@
 
 Lenovo Legion 7a laptop with an AMD Ryzen AI Max+ 392 (Strix Halo) and a Radeon 8060S iGPU (40 compute units). The GPU target is `gfx1151`. Memory is 64GB unified LPDDR5X, shared by the CPU and the iGPU. The OS is Omarchy Linux (Arch-based) with the Limine bootloader. Setups on this page target Vulkan or ROCm.
 
-One model is recorded: [Ornith-1.5-122B AD-IQ2_S-IQ2_XS](models/ornith-1.5-122b-ad-iq2_s-iq2_xs.md), Vulkan, llama.cpp `e0f142d5d` (12005), on 2026-10-30. `llama-bench` without MTP: prompt processing 472.35 / 274.15 t/s and generation 26.19 / 24.65 t/s at KV depth 0 / 32K. 128K depth is TODO. The server runs at context 131072 with MTP speculative decoding, for long-running work (research, refactoring, deep code review). Interactive use stays on Ornith-1.5-35B-A3B; the recorded 35B setup is the [AGX Orin entry](../nvidia-agx-orin-64gb/models/ornith-1.5-35b-a3b-q4_k_m.md).
+One model is recorded: [Ornith-1.5-122B AD-IQ2_S-IQ2_XS](models/ornith-1.5-122b-ad-iq2_s-iq2_xs.md), Vulkan, llama.cpp `e0f142d5d` (12005), on 2026-10-30. `llama-bench` without MTP: prompt processing 472.35 / 274.15 t/s and generation 26.19 / 24.65 t/s at KV depth 0 / 32K. 128K depth is TODO. The server runs at context 131072 with MTP speculative decoding, for long-running work (research, refactoring, deep code review). Interactive use stays on Ornith-1.5-35B-A3B. The recorded 35B setup is the [AGX Orin Ornith entry](../nvidia-agx-orin-64gb/models/ornith-1.5-35b-a3b-q4_k_m.md). That board now runs [Qwen4-35B-A3B UD-Q4_K_XL](../nvidia-agx-orin-64gb/models/qwen4-35b-a3b-ud-q4_k_xl.md); the Ornith entry remains.
 
 ## Hardware
 
