@@ -1,0 +1,56 @@
+# Installed on the AGX Orin as /etc/systemd/system/llama-server-qwen4.service.
+# Qwen4-35B-A3B is the only llama-server service enabled on the board.
+# configs/llama-server.service is the earlier Ornith unit. Leave that unit
+# disabled for rollback (disable this unit, enable llama-server again).
+# User, Group, Environment, and the nvpmodel/jetson_clocks lines are carried
+# from that Ornith unit. The recipe's sketch wrote ExecStartPre=-+ (ignore
+# failure); these lines match the Ornith unit, which does not ignore failure.
+# Drop the two --spec-type / --spec-draft-n-max lines if the MTP comparison
+# is under about 10%, if MTP aborts with GGML_ASSERT(buffer), or if draft
+# depth 2 or more hits the CUDA illegal-memory-access crash in
+# https://github.com/ggml-org/llama.cpp/issues/33673 (--spec-draft-n-max 1).
+
+[Unit]
+Description=llama.cpp Qwen4-35B-A3B (Orin)
+After=network-online.target
+Wants=network-online.target
+Conflicts=llama-server.service
+
+[Service]
+User=nvidia
+Group=nvidia
+Environment=LD_LIBRARY_PATH=/usr/local/cuda/lib64
+WorkingDirectory=/home/nvidia/src/llama.cpp-qwen4
+ExecStartPre=+/usr/sbin/nvpmodel -m 0
+ExecStartPre=+/usr/bin/jetson_clocks
+
+ExecStart=/home/nvidia/src/llama.cpp-qwen4/build/bin/llama-server \
+  --model /mnt/data/models/Qwen4-35B-A3B-GGUF/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf \
+  --alias qwen4-35b-a3b \
+  --host 0.0.0.0 \
+  --port 8080 \
+  --n-gpu-layers 99 \
+  --load-mode mmap \
+  --lazy-mode on \
+  -ot per_layer_token_embd=CPU \
+  --fit off \
+  --ctx-size 262144 \
+  --flash-attn on \
+  --parallel 1 \
+  --batch-size 2048 \
+  --ubatch-size 512 \
+  --spec-type draft-mtp \
+  --spec-draft-n-max 2 \
+  --cache-ram 4096 \
+  --jinja \
+  --temp 1.0 \
+  --top-p 0.95 \
+  --top-k 20 \
+  --min-p 0.0
+
+Restart=on-failure
+RestartSec=10s
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

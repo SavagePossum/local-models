@@ -2,7 +2,7 @@
 
 Vulkan llama.cpp on the Strix Halo laptop, 2026-10-30. The build is llama.cpp `e0f142d5d` (12005). `llama-bench` below has no speculative decoding. The server loads a 131072 context and turns on MTP. A 128K-depth bench is TODO.
 
-This server is for long-running work where a reply can take a while: research, refactoring, and deep code review. Interactive use stays on Ornith-1.5-35B-A3B. The 35B setup recorded in this repo is the [AGX Orin entry](../../nvidia-agx-orin-64gb/models/ornith-1.5-35b-a3b-q4_k_m.md). No 35B run on this laptop is recorded here.
+This server is for long-running work where a reply can take a while: research, refactoring, and deep code review. Interactive use stays on Ornith-1.5-35B-A3B. The 35B setup recorded in this repo is the [AGX Orin Ornith entry](../../nvidia-agx-orin-64gb/models/ornith-1.5-35b-a3b-q4_k_m.md). The Orin now runs [Qwen4-35B-A3B UD-Q4_K_XL](../../nvidia-agx-orin-64gb/models/qwen4-35b-a3b-ud-q4_k_xl.md); the Ornith entry remains. No 35B run on this laptop is recorded here.
 
 - **Date:** 2026-10-30
 - **Hardware:** [amd-strix-halo-392](../README.md)
